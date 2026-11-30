@@ -1,98 +1,98 @@
-## Controle de Chaves
+# 📱 Aplicativo Mobile – React Native
 
-Aplicação web para cadastrar chaves, registrar empréstimos e acompanhar devoluções. A interface usa Blade e Bootstrap 5; os registros ficam no banco configurado pelo Laravel.
+## 📌 Sobre o projeto
 
-### Tecnologias e requisitos
+Aplicativo mobile desenvolvido utilizando React Native e Expo. O objetivo é permitir que os usuários realizem cadastro, login e autenticação, além de consumir uma API REST desenvolvida em Laravel para o gerenciamento do sistema de Controle de Chaves.
 
-- PHP 8.3 ou superior e Composer.
-- Laravel 13, Sanctum 4 e banco SQL compatível (SQLite ou MySQL).
-- Node.js e npm são necessários somente para compilar os assets Vite existentes no projeto.
-- Bootstrap 5.3 e Bootstrap Icons são carregados por CDN.
+## 🎯 Objetivo do MVP
 
-### Instalação e banco
+- Realizar cadastro de usuários.
+- Efetuar login e autenticação.
+- Armazenar o token de autenticação localmente.
+- Manter a sessão do usuário.
+- Consumir informações da API.
+- Realizar operações de gerenciamento de dados.
+
+## 🚀 Tecnologias utilizadas
+
+- React Native
+- Expo
+- JavaScript
+- Axios
+- AsyncStorage
+- React Navigation
+- Laravel
+
+## 📲 Funcionalidades
+
+- Tela de Login.
+- Tela de Cadastro.
+- Validação dos dados dos usuários.
+- Autenticação por token.
+- Armazenamento de dados com AsyncStorage.
+- Integração com API REST.
+- Comunicação utilizando métodos GET, POST, PUT e DELETE.
+
+## ⚙️ Como executar o projeto
+
+### 1. Clonar o repositório
 
 ```bash
-composer install
-copy .env.example .env
-php artisan key:generate
+git clone https://github.com/guilhermedansousa123-lab/site-chaves.git
 ```
 
-Configure `.env` para o banco local. Para MySQL, ajuste `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD`. Crie o banco antes de executar as migrations. Para SQLite, defina `DB_CONNECTION=sqlite` e `DB_DATABASE` com o caminho do arquivo.
+### 2. Acessar a pasta
 
 ```bash
-php artisan migrate
-php artisan db:seed
-php artisan serve
+cd site-chaves
 ```
 
-O seed atual cria a conta de desenvolvimento `test@example.com` com senha `password`, herdada da factory do projeto. Use-a apenas em ambiente local; substitua/remova essa conta antes de publicar a aplicação. Para compilar os assets existentes, execute `npm install` e `npm run build`.
+### 3. Instalar as dependências
 
-As migrations novas são aditivas: `keys` armazena `name` único e `place`; `loans` referencia `keys.id`, com responsável, observação opcional e datas de empréstimo/devolução. A chave estrangeira impede excluir chaves com histórico. Não há migrations de alteração ou remoção das tabelas existentes.
-
-### Interface
-
-- `/login`: autenticação por sessão Laravel.
-- `/`: painel com totais e movimentações recentes.
-- `/keys`: listagem paginada, pesquisa, cadastro, edição e exclusão confirmada.
-- `/loans`: histórico paginado, registro de empréstimo e ação para registrar devolução.
-
-As páginas de operação exigem autenticação. A tela não aceita mais credenciais arbitrárias nem mantém os cadastros no `localStorage`.
-
-### API REST v1
-
-Obtenha um token com as credenciais de uma conta existente. Envie `Accept: application/json`; para JSON, envie também `Content-Type: application/json`.
-
-```http
-POST /api/v1/token
-Content-Type: application/json
-Accept: application/json
-
-{"email":"test@example.com","password":"password","device_name":"Thunder Client"}
+```bash
+npm install
 ```
 
-A resposta `201` inclui `data.access_token`. Nas demais rotas, use `Authorization: Bearer <token>`. `DELETE /api/v1/token` revoga o token atual.
+### 4. Iniciar o projeto
 
-| Método | Endpoint | Descrição |
-| --- | --- | --- |
-| GET | `/api/v1/keys?search=recepcao&status=available&per_page=15` | Lista chaves; filtros opcionais `search`, `status=available` ou `loaned` e `per_page` (máx. 100). |
-| GET | `/api/v1/keys/{id}` | Consulta chave. |
-| POST | `/api/v1/keys` | Cria chave: `name`, `place`. |
-| PUT/PATCH | `/api/v1/keys/{id}` | Atualiza chave; PUT exige os dois campos, PATCH aceita campos parciais. |
-| DELETE | `/api/v1/keys/{id}` | Exclui chave sem movimentações; caso contrário retorna 409. |
-| GET | `/api/v1/loans?status=open&search=ana&per_page=15` | Lista empréstimos; filtros `status=open` ou `returned`, `search` pelo responsável e `per_page`. |
-| GET | `/api/v1/loans/{id}` | Consulta empréstimo e chave associada. |
-| POST | `/api/v1/loans` | Cria empréstimo: `key_id`, `person`, `note` opcional. |
-| PUT/PATCH | `/api/v1/loans/{id}` | Atualiza empréstimo em aberto. PUT exige `key_id`, `person` e `note`; PATCH aceita campos parciais. |
-| POST | `/api/v1/loans/{id}/return` | Registra devolução e mantém o histórico. |
-| DELETE | `/api/v1/loans/{id}` | Cancela empréstimo aberto; histórico concluído não pode ser excluído (409). |
-
-Exemplo de empréstimo:
-
-```json
-{
-  "key_id": 1,
-  "person": "Ana Silva",
-  "note": "Reunião na sala 2"
-}
+```bash
+npx expo start
 ```
 
-Respostas de recurso seguem o envelope `{"data": {...}}`; listas paginadas incluem `data`, `links` e `meta`. O POST retorna 201, leitura/atualização 200 e exclusão 204. Erros comuns: 401 sem token, 404 para ID ausente, 409 para conflito de negócio e 422 para validação. Usuários e tabelas internas do Laravel não são recursos CRUD da API.
+## 🔌 Integração com API
 
-Exemplo de erro de validação (422):
+O aplicativo mobile realiza a comunicação com uma API REST desenvolvida em Laravel, responsável pela autenticação dos usuários e pelo gerenciamento das informações do sistema.
 
-```json
-{
-  "message": "The name field is required.",
-  "errors": { "name": ["The name field is required."] }
-}
+### Endpoints utilizados
+
+- POST `/login` – Realizar login.
+- POST `/register` – Cadastrar usuário.
+- GET `/user` – Consultar usuário autenticado.
+
+**Comunicação:** Axios.
+
+**Armazenamento do token:** AsyncStorage.
+
+## 📂 Estrutura do projeto
+
+```text
+src/
+├── components/
+├── screens/
+├── services/
+└── routes/
 ```
 
-Conflito de negócio (409) retorna uma mensagem como `A chave já está emprestada.`.
+## 📄 Documentação do projeto
 
-### Thunder Client
+- 💻 **GitHub:** https://github.com/guilhermedansousa123-lab/site-chaves
+- 📬 **API (Postman):** https://documenter.getpostman.com/view/58957387/2sBYHUReuC
+- 🎨 **Protótipo (Figma):** https://www.figma.com/design/PbheVBCE5ZQGUVUFrkkpz2/Prot%C3%B3tipo---Controle-de-Chaves?node-id=0-1&p=f
+- 📊 **Trello:** https://trello.com/invite/b/6ab11f6fb0adfc525cf1bd7c/ATTI331d18de1383
+63d0b7176f3eb4b1b58f20A2D3F1
 
-Importe `thunder-tests/thunder-collection_Controle-de-Chaves.json` no Thunder Client. Importe `thunder-tests/guizin.local.env.example` como ambiente e selecione-o. A coleção inclui autenticação, CRUD, IDs ausentes, campos obrigatórios e referência inválida. Depois de criar token, copie `data.access_token` para `token`; atualize `keyId` e `loanId` com IDs reais. Execute exclusões somente em registros de teste. A extensão Thunder Client não foi executada neste ambiente.
+## 👨‍💻 Autor
 
-### Verificação
+**Guilherme Sousa**
 
-Execute `php artisan test --compact`. Os testes usam SQLite em memória conforme `phpunit.xml`, não o banco local configurado em `.env`.
+Projeto desenvolvido para fins acadêmicos, com o objetivo de aplicar conhecimentos em desenvolvimento mobile, React Native e integração com APIs REST.
