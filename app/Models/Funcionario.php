@@ -12,7 +12,9 @@ class Funcionario extends Model
     /** @use HasFactory<FuncionarioFactory> */
     use HasFactory;
 
-    protected $fillable = ['nome', 'email', 'cargo'];
+    protected $fillable = ['nome', 'email', 'senha', 'cargo'];
+
+    protected $hidden = ['senha'];
 
     public function emprestimos(): HasMany
     {

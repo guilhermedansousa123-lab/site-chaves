@@ -9,6 +9,7 @@ use Illuminate\Validation\Rule;
 
 class UsuarioController extends Controller
 {
+    // Cadastrar usuário
     public function salvar_usuario(Request $request)
     {
         $dados = $request->validate([
@@ -25,11 +26,12 @@ class UsuarioController extends Controller
 
         return response()->json([
             'message' => 'Usuário cadastrado com sucesso!',
-            'usuario' => $usuario,
+            'usuario' => $usuario->only('id', 'name', 'email'),
             'erro' => 'n',
         ], 201);
     }
 
+    // Consultar usuário
     public function ver_usuario(Request $request)
     {
         $dados = $request->validate([
@@ -37,19 +39,21 @@ class UsuarioController extends Controller
         ]);
 
         return response()->json([
-            'usuario' => User::findOrFail($dados['id']),
+            'usuario' => User::findOrFail($dados['id'])->only('id', 'name', 'email'),
             'erro' => 'n',
         ]);
     }
 
+    // Listar usuários
     public function listar_usuarios()
     {
         return response()->json([
-            'usuarios' => User::all(),
+            'usuarios' => User::query()->select('id', 'name', 'email')->get(),
             'erro' => 'n',
         ]);
     }
 
+    // Listar usuários de forma simples
     public function listar_usuarios_simples()
     {
         return response()->json([
@@ -58,16 +62,24 @@ class UsuarioController extends Controller
         ]);
     }
 
+    // Alterar usuário
     public function alterar_usuario(Request $request)
     {
         $dados = $request->validate([
             'id' => ['required', 'integer', 'exists:users,id'],
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($request->input('id'))],
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($request->input('id')),
+            ],
             'password' => ['nullable', 'string', 'min:8'],
         ]);
 
         $usuario = User::findOrFail($dados['id']);
+
         $usuario->name = $dados['name'];
         $usuario->email = $dados['email'];
 
@@ -79,11 +91,12 @@ class UsuarioController extends Controller
 
         return response()->json([
             'message' => 'Usuário alterado com sucesso!',
-            'usuario' => $usuario,
+            'usuario' => $usuario->only('id', 'name', 'email'),
             'erro' => 'n',
         ]);
     }
 
+    // Deletar usuário
     public function deletar_usuario(Request $request)
     {
         $dados = $request->validate([

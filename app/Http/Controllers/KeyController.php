@@ -13,9 +13,12 @@ class KeyController extends Controller
 {
     public function index(): View
     {
-        $keys = Chave::query()->withCount(['emprestimos as active_loans_count' => fn ($query) => $query->whereNull('returned_at')])
+        $keys = Chave::query()
+            ->withCount(['emprestimos as active_loans_count' => fn ($query) => $query->whereNull('returned_at')])
             ->when(request('search'), fn ($query, $search) => $query->where(fn ($query) => $query->where('name', 'like', "%{$search}%")->orWhere('place', 'like', "%{$search}%")))
-            ->orderBy('name')->paginate(12)->withQueryString();
+            ->orderBy('name')
+            ->paginate(12)
+            ->withQueryString();
 
         return view('keys.index', compact('keys'));
     }
@@ -49,15 +52,9 @@ class KeyController extends Controller
         try {
             $key->delete();
         } catch (QueryException) {
-            return back()->with('error', 'A chave possui movimentações e não pode ser excluída.');
+            return back()->with('error', 'A chave possui movimentacoes e nao pode ser excluida.');
         }
 
-        return redirect()->route('keys.index')->with('status', 'Chave excluída com sucesso.');
-    }
-
-    public function ver_chaves(Request $request)
-    {
-       $key = Chave::all();
-       return response()->json(['chaves' => $chaves, 'erro' => 'n'], 200);
+        return redirect()->route('keys.index')->with('status', 'Chave excluida com sucesso.');
     }
 }

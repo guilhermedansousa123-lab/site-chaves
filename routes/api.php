@@ -1,33 +1,16 @@
 ﻿<?php
 
-use App\Http\Controllers\Api\V1\KeyController as ApiKeyController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Api\V1\LoanController;
-use App\Http\Controllers\Api\V1\TokenController;
-use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\FuncionarioController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\KeyController;
 
-Route::prefix('v1')->group(function (): void {
-    Route::post('/token', [TokenController::class, 'store']);
-    Route::post('/users', [UserController::class, 'store']);
-
-    Route::apiResource('chaves', ApiKeyController::class)->parameters(['chaves' => 'key']);
-
-    Route::middleware('auth:sanctum')->group(function (): void {
-        Route::delete('/token', [TokenController::class, 'destroy']);
-        Route::get('/user', [UserController::class, 'show']);
-        Route::patch('/user', [UserController::class, 'update']);
-        Route::delete('/user', [UserController::class, 'destroy']);
-
-        Route::apiResource('keys', ApiKeyController::class);
-        Route::apiResource('loans', LoanController::class);
-        Route::post('/loans/{loan}/return', [LoanController::class, 'markReturned']);
-    });
-});
-
-Route::apiResource('chaves', ApiKeyController::class)->parameters(['chaves' => 'key']);
+Route::get('/funcionarios', [FuncionarioController::class, 'index'])->name('funcionarios.index');
+Route::post('/funcionarios', [FuncionarioController::class, 'store'])->name('funcionarios.store');
+Route::get('/funcionarios/{funcionario}', [FuncionarioController::class, 'show'])->name('funcionarios.show');
+Route::put('/funcionarios/{funcionario}', [FuncionarioController::class, 'update'])->name('funcionarios.update');
+Route::delete('/funcionarios/{funcionario}', [FuncionarioController::class, 'destroy'])->name('funcionarios.destroy');
 
 Route::post('/salvar_usuario', [UsuarioController::class, 'salvar_usuario']);
 Route::get('/ver_usuario', [UsuarioController::class, 'ver_usuario']);
@@ -40,17 +23,12 @@ Route::post('/salvar_funcionario', [FuncionarioController::class, 'salvar_funcio
 Route::get('/ver_funcionario', [FuncionarioController::class, 'ver_funcionario']);
 Route::delete('/deletar_funcionario', [FuncionarioController::class, 'deletar_funcionario']);
 Route::put('/alterar_funcionario', [FuncionarioController::class, 'alterar_funcionario']);
+Route::post('/salvar_emprestimo', [LoanController::class, 'store']);
+Route::get('/emprestimos', [LoanController::class, 'index']);
+Route::get('/emprestimos/simples', [LoanController::class, 'index']);
+Route::get('/emprestimos/{loan}', [LoanController::class, 'show']);
+Route::put('/emprestimos/{loan}', [LoanController::class, 'update']);
+Route::delete('/emprestimos/{loan}', [LoanController::class, 'destroy']);
 
-Route::post('/salvar_chaves', [LoanController::class, 'salvar_chaves']);
-Route::get('/ver_chaves', [KeyController::class, 'ver_chaves']);
-
-
-Route::middleware('auth:sanctum')->group(function (): void {
-    Route::post('/salvar_emprestimo', [LoanController::class, 'store']);
-    Route::get('/emprestimos', [LoanController::class, 'index']);
-    Route::get('/emprestimos/simples', [LoanController::class, 'index']);
-    Route::get('/emprestimos/{loan}', [LoanController::class, 'show']);
-    Route::put('/emprestimos/{loan}', [LoanController::class, 'update']);
-    Route::delete('/emprestimos/{loan}', [LoanController::class, 'destroy']);
-});
-
+Route::post('/admin/login', [AdminController::class, 'login']);
+Route  ::post('/admin/logout', [AdminController::class, 'logout']);

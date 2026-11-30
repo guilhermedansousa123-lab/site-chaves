@@ -8,7 +8,6 @@ use App\Http\Requests\UpdateKeyRequest;
 use App\Http\Resources\KeyResource;
 use App\Models\Chave;
 use Illuminate\Database\QueryException;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class KeyController extends Controller
@@ -23,7 +22,7 @@ class KeyController extends Controller
         return KeyResource::collection($chaves);
     }
 
-    public function store(StoreKeyRequest $request): KeyResource|JsonResponse
+    public function store(StoreKeyRequest $request): KeyResource
     {
         $chave = Chave::create($request->validated());
 
