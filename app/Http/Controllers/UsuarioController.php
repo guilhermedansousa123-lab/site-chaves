@@ -13,20 +13,20 @@ class UsuarioController extends Controller
     public function salvar_usuario(Request $request)
     {
         $dados = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'nome' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8'],
+            'senha' => ['required', 'string', 'min:8'],
         ]);
 
         $usuario = User::create([
-            'name' => $dados['name'],
+            'nome' => $dados['nome'],
             'email' => $dados['email'],
-            'password' => Hash::make($dados['password']),
+            'senha' => Hash::make($dados['senha']),
         ]);
 
         return response()->json([
             'message' => 'Usuário cadastrado com sucesso!',
-            'usuario' => $usuario->only('id', 'name', 'email'),
+            'usuario' => $usuario->only('id', 'nome', 'email'),
             'erro' => 'n',
         ], 201);
     }
@@ -48,7 +48,7 @@ class UsuarioController extends Controller
     public function listar_usuarios()
     {
         return response()->json([
-            'usuarios' => User::query()->select('id', 'name', 'email')->get(),
+            'usuarios' => User::query()->select('id', 'nome', 'email')->get(),
             'erro' => 'n',
         ]);
     }
@@ -57,7 +57,7 @@ class UsuarioController extends Controller
     public function listar_usuarios_simples()
     {
         return response()->json([
-            'usuarios' => User::query()->select('id', 'name', 'email')->get(),
+            'usuarios' => User::query()->select('id', 'nome', 'email')->get(),
             'erro' => 'n',
         ]);
     }

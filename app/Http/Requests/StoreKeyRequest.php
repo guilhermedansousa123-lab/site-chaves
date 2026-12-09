@@ -44,6 +44,7 @@ class StoreKeyRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:80', Rule::unique('keys', 'name')],
             'place' => ['required', 'string', 'max:80'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
             'status' => ['sometimes', 'string', Rule::in(['Disponível', 'Emprestada'])],
         ];
     }

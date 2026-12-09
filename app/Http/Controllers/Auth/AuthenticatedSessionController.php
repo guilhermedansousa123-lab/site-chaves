@@ -25,6 +25,10 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if ($request->routeIs('admin.login.store') && $request->user()?->admin()->exists()) {
+            return redirect()->intended(route('admin.funcionarios.index'));
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 

@@ -2,21 +2,18 @@
 
 namespace App\Models;
 
-use Database\Factories\ChaveFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Chave extends Model
 {
-
     protected $table = 'keys';
 
     protected $attributes = [
         'status' => 'Disponível',
     ];
 
-    protected $fillable = ['name', 'place', 'status'];
+    protected $fillable = ['name', 'place', 'status', 'image_path'];
 
     public function emprestimos(): HasMany
     {
